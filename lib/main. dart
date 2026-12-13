@@ -2,36 +2,36 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyListApp());
+  runApp(const OverflowApp());
 }
 
-class MyListApp extends StatelessWidget {
-  const MyListApp({super.key});
+class OverflowApp extends StatelessWidget {
+  const OverflowApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('My Favourite Items'),
+          title: const Text('Layout Overflow'),
         ),
-        body: ListView.builder(
-          itemCount: 3,
-          itemBuilder: (context, index) {
-            final items = [
-              'Laptop',
-              'Smartphone',
-              'Headphones',
-            ];
-
-            return ListTile(
-              leading: const Icon(Icons.star),
-              title: Text(items[index]),
-            );
-          },
+        body: Row(
+          children: [
+            Container(
+              width: 150,
+              height: 100,
+              color: Colors.blue,
+            ),
+            const Expanded(
+  child: Text(
+    'This is a very long text that will cause an overflow error on the screen',
+  ),
+),
+          ],
         ),
       ),
     );
   }
 }
+
 
